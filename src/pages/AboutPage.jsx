@@ -26,8 +26,9 @@ export default function AboutPage() {
       <section className="mt-6">
         <h2 className="font-pixel text-sm text-neon-cyan">Автор та інструменти</h2>
         <p className="mt-3 text-lg leading-relaxed text-white/80">
-          Автор проєкту: <span className="text-neon-amber">[ім’я автора]</span>, школа/клас:{' '}
-          <span className="text-neon-amber">[вказати]</span>. Під час роботи використано ШІ-асистента Claude
+          Автор проєкту: <span className="text-neon-amber">Мирослава Нужна</span>. Навчальний заклад:{' '}
+          <span className="text-neon-amber">Ліцей №23 «Соборний»</span>, клас{' '}
+          <span className="text-neon-amber">8-Б</span>. Під час роботи використано ШІ-асистента Claude
           від Anthropic, який допомагав писати код і тексти. Історичні факти варто перевіряти за
           першоджерелами.
         </p>

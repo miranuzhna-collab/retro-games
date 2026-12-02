@@ -23,7 +23,7 @@ Engine contract (documented at the top of `src/games/engines.js`, which maps slu
 
 Mobile/touch: the on-screen pad (`.touch-pad` in `src/index.css`) shows on narrow screens and on coarse-pointer devices; the `pad` field in `gamesData.js` picks which buttons (`dpad`, `vertical`, `horizontal`, `fire`, `rotate`). `swipe: true` (Snake, Pac-Man) enables swipe control in `GameView` and sets `touch-action: none` on that canvas. The cabinet header has a pause button (the P key does not exist on phones). Canvas is fixed 480x360 and scaled by CSS.
 
-`src/games/gamesData.js` is the single registry: order, accent color, controls hint and the full article text per game, plus `findGame`/`getNeighbors`. The navbar, home page, `GamePage` and `GameArticle` all read from it. Historical facts were written from memory, so have them checked against sources; the About page has `[ім’я автора]` placeholders to fill. Avoid `useEffect(() => fn(), ...)` with an implicit return; use braces so the effect returns nothing.
+`src/games/gamesData.js` is the single registry: order, accent color, controls hint and the full article text per game, plus `findGame`/`getNeighbors`. The navbar, home page, `GamePage` and `GameArticle` all read from it. Historical facts were written from memory, so have them checked against sources. The About page names the author (Мирослава Нужна, Ліцей №23 «Соборний», клас 8-Б). Avoid `useEffect(() => fn(), ...)` with an implicit return; use braces so the effect returns nothing.
 
 ## Project
 
