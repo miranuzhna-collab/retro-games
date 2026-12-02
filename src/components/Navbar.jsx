@@ -14,7 +14,7 @@ export default function Navbar() {
   return (
     <header className="border-b border-neon-pink/40 bg-night-2">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 p-3">
-        <Link to="/" className="font-pixel text-xs text-neon-amber">
+        <Link to="/" className="font-pixel text-2xl text-neon-amber">
           Ретро-Аркади XX століття
         </Link>
         <div className="flex flex-wrap gap-1">
