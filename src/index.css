@@ -22,29 +22,51 @@ body {
   font-family: var(--font-ui);
 }
 
-/* ---- CRT-ефект: сканлайни + легке мерехтіння люмінофора ---- */
+/* ---- CRT-ефект: сканлайни, віньєтка, мерехтіння та смуга розгортки ---- */
 .crt-overlay {
   position: fixed;
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0,
-    rgba(0, 0, 0, 0) 2px,
-    rgba(0, 0, 0, 0.25) 3px
-  );
+  background:
+    /* затемнення по краях екрана, як у кінескопа */
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+    /* рядки розгортки: тонка світла лінія й темний проміжок (видно і на темному тлі) */
+    repeating-linear-gradient(
+      to bottom,
+      rgba(150, 220, 255, 0.07) 0,
+      rgba(150, 220, 255, 0.07) 1px,
+      rgba(0, 0, 0, 0.24) 2px,
+      rgba(0, 0, 0, 0.24) 3px
+    );
   animation: crt-flicker 0.15s infinite;
 }
 
+/* повільна світла смуга, що біжить зверху вниз */
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(150, 220, 255, 0.06), transparent);
+  animation: crt-roll 7s linear infinite;
+}
+
 @keyframes crt-flicker {
-  0%, 100% { opacity: 0.9; }
+  0%, 100% { opacity: 0.92; }
   50% { opacity: 1; }
 }
 
-/* Користувачам, які вимкнули анімації, мерехтіння не показуємо */
+@keyframes crt-roll {
+  from { transform: translateY(-140px); }
+  to { transform: translateY(100vh); }
+}
+
+/* Користувачам, які вимкнули анімації, мерехтіння й смугу не показуємо */
 @media (prefers-reduced-motion: reduce) {
-  .crt-overlay { animation: none; }
+  .crt-overlay,
+  .crt-overlay::after { animation: none; }
 }
 
 /* ---- Мобільна версія та доступність ---- */
